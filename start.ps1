@@ -15,6 +15,25 @@ if (!(Test-Path $mysql)) {
     if (!(Test-Path $mysqlZip -PathType Leaf) -and (Test-Path $projectZip -PathType Leaf)) {
         Copy-Item -LiteralPath $projectZip -Destination $mysqlZip -Force
     }
+    if (!(Test-Path $mysqlZip -PathType Leaf)) {
+        $mysqlUrl = 'https://cdn.mysql.com/Downloads/MySQL-8.4/mysql-8.4.13-winx64.zip'
+        $partialZip = Join-Path $runtime 'mysql.zip.download'
+        Write-Host 'Dang tai MySQL 8.4.13 tu trang chinh thuc (khoang 281 MB)...'
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            Invoke-WebRequest -Uri $mysqlUrl -OutFile $partialZip -UseBasicParsing
+            $checksum = (Get-FileHash -LiteralPath $partialZip -Algorithm MD5).Hash
+            if ($checksum -ne '7B94489D5524DEA9B27097068BEA25A8') {
+                throw 'File MySQL tai ve khong dung checksum chinh thuc.'
+            }
+            Move-Item -LiteralPath $partialZip -Destination $mysqlZip
+        } catch {
+            if (Test-Path $partialZip -PathType Leaf) {
+                Remove-Item -LiteralPath $partialZip -Force
+            }
+            throw "Khong tai duoc MySQL. $($_.Exception.Message)"
+        }
+    }
     if (Test-Path $mysqlZip -PathType Leaf) {
         Expand-Archive -LiteralPath $mysqlZip -DestinationPath $runtime -Force
     }

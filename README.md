@@ -6,7 +6,7 @@ Website hội nghị viết bằng PHP thuần, MySQL, Bootstrap 5 và JavaScrip
 
 - Git để tải mã nguồn.
 - PHP 8.3 trở lên, có các extension `pdo_mysql` và `curl`, được thêm vào `PATH`. `mbstring` giúp xử lý tiếng Việt tốt hơn.
-- MySQL Community Server **8.4.13 Windows x64 ZIP**, giải nén tự động bởi `start.bat`. File ZIP **không có trên GitHub** vì kích thước khoảng 281 MB. Hãy tải bản ZIP này từ trang MySQL hoặc sao chép `mysql-8.4.13-winx64.zip` từ máy gốc.
+- Kết nối Internet trong lần chạy đầu để `start.bat` tự tải MySQL Community Server **8.4.13 Windows x64 ZIP** từ máy chủ chính thức của MySQL (khoảng 281 MB). Không cần lấy file từ máy cũ.
 - Cổng `3307` (MySQL) và `8083` (PHP) chưa bị chương trình khác sử dụng.
 
 ## Cài và chạy lần đầu
@@ -20,19 +20,13 @@ php -v
 php -m | Select-String 'pdo_mysql|curl'
 ```
 
-Đặt file `mysql-8.4.13-winx64.zip` **ngay trong thư mục này**, bên cạnh `start.bat`. Kiểm tra:
-
-```powershell
-Test-Path .\mysql-8.4.13-winx64.zip
-```
-
-Kết quả cần là `True`. Sau đó chạy:
+Sau đó chạy:
 
 ```powershell
 .\start.bat
 ```
 
-Lần đầu có thể mất vài phút để giải nén MySQL, tạo dữ liệu và nhập `conference_th3.sql`. Khi thành công, trình duyệt mở `http://127.0.0.1:8083`. Admin đăng nhập tại `http://127.0.0.1:8083/login.php` bằng tài khoản mẫu `admin` / `admin`. Hãy đổi mật khẩu mẫu khi dùng dữ liệu ngoài bài thực hành.
+Lần đầu có thể mất vài phút để tải và giải nén MySQL, tạo dữ liệu và nhập `conference_th3.sql`. Script kiểm tra checksum của file tải về trước khi giải nén. Khi thành công, trình duyệt mở `http://127.0.0.1:8083`. Admin đăng nhập tại `http://127.0.0.1:8083/login.php` bằng tài khoản mẫu `admin` / `admin`. Hãy đổi mật khẩu mẫu khi dùng dữ liệu ngoài bài thực hành.
 
 `start.bat` gọi `start.ps1`; script tạo MySQL runtime tại `%LOCALAPPDATA%\CONNECT-TH3`, khởi động MySQL cổng `3307`, nhập SQL mẫu một lần, rồi khởi động PHP cổng `8083`. Dữ liệu MySQL thực tế nằm ở `%LOCALAPPDATA%\CONNECT-TH3\data`, **không nằm trong repository**. File `conference_th3.sql` chỉ là bản dữ liệu mẫu ban đầu; chỉnh sửa trên web không tự ghi ngược vào file SQL.
 
@@ -60,7 +54,7 @@ Nếu PHP server cũ vẫn chạy, hãy tắt tiến trình PHP ở cổng `8083
 ## Khi có lỗi
 
 - `php` không được nhận diện: cài PHP và thêm thư mục chứa `php.exe` vào `PATH`, rồi mở PowerShell mới.
-- `Không tìm thấy MySQL cục bộ`: kiểm tra đúng tên và vị trí file ZIP nêu trên.
+- `Không tải được MySQL`: kiểm tra Internet và thử chạy lại `start.bat`; nếu mạng chặn trang MySQL, có thể tải file `mysql-8.4.13-winx64.zip` từ [trang MySQL chính thức](https://dev.mysql.com/downloads/mysql/8.4.html?os=3) rồi đặt cạnh `start.bat`.
 - Không kết nối MySQL: xem `%LOCALAPPDATA%\CONNECT-TH3\mysql-error.log`.
 - Web trả lỗi PHP: xem `%LOCALAPPDATA%\CONNECT-TH3\web-error.log`.
 - Không chạy được `start.bat`: mở PowerShell trong đúng thư mục dự án và chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1` để xem lỗi.
