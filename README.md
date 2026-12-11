@@ -14,13 +14,13 @@ Website hội nghị viết bằng PHP thuần, MySQL, Bootstrap 5 và JavaScrip
 Mở PowerShell ở thư mục bạn muốn lưu dự án, rồi chạy:
 
 ```powershell
-git clone https://github.com/TEN-TAI-KHOAN/TEN-REPO.git
-Set-Location .\TEN-REPO
+git clone https://github.com/levanduy181/ltw.git
+Set-Location .\ltw
 php -v
 php -m | Select-String 'pdo_mysql|curl'
 ```
 
-Thay `TEN-TAI-KHOAN/TEN-REPO` bằng địa chỉ repository thực tế. Đặt file `mysql-8.4.13-winx64.zip` **ngay trong thư mục này**, bên cạnh `start.bat`. Kiểm tra:
+Đặt file `mysql-8.4.13-winx64.zip` **ngay trong thư mục này**, bên cạnh `start.bat`. Kiểm tra:
 
 ```powershell
 Test-Path .\mysql-8.4.13-winx64.zip
@@ -65,18 +65,15 @@ Nếu PHP server cũ vẫn chạy, hãy tắt tiến trình PHP ở cổng `8083
 - Web trả lỗi PHP: xem `%LOCALAPPDATA%\CONNECT-TH3\web-error.log`.
 - Không chạy được `start.bat`: mở PowerShell trong đúng thư mục dự án và chạy `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1` để xem lỗi.
 
-## Đưa lên GitHub
+## Cập nhật mã nguồn trên GitHub
 
-Tạo một repository **trống** trên GitHub (không tạo sẵn README), rồi chạy tại thư mục dự án:
+Sau khi sửa code trong thư mục đã clone, chạy:
 
 ```powershell
-git init
 git add .
 git status --short
-git commit -m "Initial CONNECT 2026 website"
-git branch -M main
-git remote add origin https://github.com/TEN-TAI-KHOAN/TEN-REPO.git
-git push -u origin main
+git commit -m "Update CONNECT 2026 website"
+git push origin main
 ```
 
 Kiểm tra `git status --short` trước khi commit: không được có `mysql-8.4.13-winx64.zip`, `config.local.php`, `.env` hoặc API key. GitHub có thể yêu cầu đăng nhập trên trình duyệt khi `git push`.
