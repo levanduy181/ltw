@@ -1,0 +1,15 @@
+# Local credentials and runtime files
+config.local.php
+.env
+.env.*
+!.env.example
+*.log
+
+# The local MySQL installer exceeds GitHub's normal file size limit.
+mysql-*.zip
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
